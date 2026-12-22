@@ -1,4 +1,4 @@
-// iBox Discord bot: iNetbox status, new iBox releases and iNetbox catalog updates.
+// Kame Discord bot: iNetbox status, new Kame releases and iNetbox catalog updates.
 // Runs once per call (GitHub Actions every 5 minutes). State lives in the Discord messages themselves.
 
 const API = 'https://discord.com/api/v10';
@@ -86,7 +86,7 @@ function statusEmbed(state, since) {
     return {
       author: { name: STATUS_MARKER },
       color: COLOR.up,
-      description: `# 🟢 ${ONLINE}\nAll online features of iBox are available.\n${checked}`,
+      description: `# 🟢 ${ONLINE}\nAll online features of Kame are available.\n${checked}`,
       fields: [
         { name: 'Server version', value: state.version || 'unknown', inline: true },
         { name: 'Response time', value: `${state.ms} ms`, inline: true },
@@ -176,12 +176,12 @@ async function postReleases(me) {
       `[Website](${SITE})`,
     ].filter(Boolean);
     const embed = {
-      title: `iBox ${version} is out${r.prerelease ? ' (pre-release)' : ''}`,
+      title: `Kame ${version} is out${r.prerelease ? ' (pre-release)' : ''}`,
       url: r.html_url,
       color: COLOR.ibox,
       description: releaseNotes(r.body),
       fields: [{ name: 'Download', value: links.join(' · ') }],
-      footer: { text: 'Already installed? iBox offers the update automatically.' },
+      footer: { text: 'Already installed? Kame offers the update automatically.' },
       timestamp: r.published_at,
     };
     const msg = await discord('POST', `/channels/${ch}/messages`, { embeds: [embed] });
@@ -210,7 +210,7 @@ async function postCatalog(me) {
       embeds: [{
         title: `${isUpdate ? 'Updated' : 'New in the catalog'}: ${p.name} ${p.version}`,
         color: COLOR.catalog,
-        description: `${p.description || ''}\n\nInstall it from the iNetbox catalog inside iBox.`.trim(),
+        description: `${p.description || ''}\n\nInstall it from the iNetbox catalog inside Kame.`.trim(),
         fields,
         footer: { text: key },
       }],
