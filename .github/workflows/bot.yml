@@ -30,7 +30,6 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           STATUS_CHANNEL: '1573491759206367332'
           RELEASES_CHANNEL: '1573491757511872642'
-          CATALOG_CHANNEL: '1573491765258879078'
 
       # GitHub pauses scheduled workflows after 60 days without a commit.
       - name: Keep the schedule alive

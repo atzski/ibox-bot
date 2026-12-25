@@ -230,5 +230,5 @@ const step = async (name, fn) => {
 
 const state = await step('status', () => updateStatus(me));
 await step('releases', () => postReleases(me));
-if (state?.up) await step('catalog', () => postCatalog(me));
+if (state?.up && CHANNELS.catalog) await step('catalog', () => postCatalog(me));
 if (failed) process.exit(1);
