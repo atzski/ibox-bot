@@ -86,13 +86,12 @@ function statusEmbed(state, since) {
     return {
       author: { name: STATUS_MARKER },
       color: COLOR.up,
-      description: `# 🟢 ${ONLINE}\nAll online features of Kame are available.\n${checked}`,
+      description: `# 🟢 ${ONLINE}\nAccounts, friends, shared homes and plugins are working.\n${checked}`,
       fields: [
         { name: 'Server version', value: state.version || 'unknown', inline: true },
         { name: 'Response time', value: `${state.ms} ms`, inline: true },
         { name: 'Online since', value: `<t:${since}:f>`, inline: true },
       ],
-      footer: { text: 'Checked every 5 minutes' },
       timestamp: new Date(since * 1000).toISOString(),
     };
   }
@@ -101,13 +100,12 @@ function statusEmbed(state, since) {
     color: COLOR.down,
     description:
       `# 🔴 iNetbox is offline\n` +
-      'The server is not responding. Accounts, friends, chat, shares and the catalog are unavailable for now. ' +
-      `Your local library still works.\n${checked}`,
+      'The server is not responding. Accounts, friends, shared homes and plugins are unavailable for now. ' +
+      `Your library and your games still work.\n${checked}`,
     fields: [
       { name: 'Reason', value: state.error, inline: true },
       { name: 'Offline since', value: `<t:${since}:f>`, inline: true },
     ],
-    footer: { text: 'Checked every 5 minutes' },
     timestamp: new Date(since * 1000).toISOString(),
   };
 }
@@ -170,9 +168,11 @@ async function postReleases(me) {
     const asset = (re) => r.assets.find((a) => re.test(a.name) && !a.name.endsWith('.sig'));
     const exe = asset(/setup\.exe$/);
     const appimage = asset(/\.AppImage$/);
+    const apk = asset(/\.apk$/);
     const links = [
       exe && `[Windows installer](${exe.browser_download_url})`,
       appimage && `[Steam Deck / Linux](${appimage.browser_download_url})`,
+      apk && `[Android](${apk.browser_download_url})`,
       `[Website](${SITE})`,
     ].filter(Boolean);
     const embed = {
