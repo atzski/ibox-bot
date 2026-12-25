@@ -3,7 +3,7 @@
 Discord bot for the Kame community server. It runs on GitHub Actions every 5 minutes and:
 
 - keeps a pinned status message in `#status` up to date (iNetbox online or offline, version, response time) and posts a short alert when the state changes;
-- posts every new [Kame](https://github.com/atzski/ibox) release in `#releases`;
+- posts every new [Kame](https://github.com/atzski/Kame) release in `#releases`;
 - posts new apps and app updates from the iNetbox catalog in `#catalog`.
 
 There is no database: the bot reads its previous messages to know what it already posted.

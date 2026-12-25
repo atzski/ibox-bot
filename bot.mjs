@@ -9,8 +9,8 @@ const CHANNELS = {
   catalog: process.env.CATALOG_CHANNEL,
 };
 const INETBOX = process.env.INETBOX_URL || 'https://inetbox-server.onrender.com';
-const REPO = process.env.IBOX_REPO || 'atzski/ibox';
-const SITE = 'https://atzski.github.io/ibox/en.html';
+const REPO = process.env.IBOX_REPO || 'atzski/Kame';
+const SITE = 'https://atzski.github.io/Kame/';
 const STATUS_MARKER = 'iNetbox status';
 const ONLINE = 'iNetbox is online';
 const COLOR = { up: 0x22c55e, down: 0xef4444, ibox: 0xe5534b, catalog: 0x8b5cf6 };
